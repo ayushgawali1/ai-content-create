@@ -38,7 +38,7 @@ export default function FeedPage() {
   );
 
   // Mutations
-  const toggleFollow = useConvexMutation(api.follows.toggleFollow);
+  const toggleFollow = useConvexMutation(api.follow.toggleFollow);
 
   // Handle follow/unfollow
   const handleFollowToggle = async (userId) => {
@@ -253,10 +253,10 @@ export default function FeedPage() {
                           {user.followerCount} followers • {user.postCount}{" "}
                           posts
                         </div>
-                        {user.recentPosts && user.recentPosts.length > 0 && (
+                        {user?.recentPosts && user?.recentPosts?.length > 0 && (
                           <div className="text-xs text-slate-400 pl-13">
                             Latest: "
-                            {user.recentPosts[0].title.substring(0, 30)}..."
+                            {user?.recentPosts[0]?.title?.substring(0, 30)}..."
                           </div>
                         )}
                       </div>
